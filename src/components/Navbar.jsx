@@ -1,19 +1,24 @@
 import { Link } from "react-router-dom";
+import { FavoritesModal } from "./FavoritesModal";
+import useGlobalReducer from "../hooks/useGlobalReducer";
 
 export const Navbar = () => {
-
-	return (
-		<nav className="navbar navbar-light bg-light">
-			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">React Boilerplate</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/demo">
-						<button className="btn btn-primary">Check the Context in action</button>
-					</Link>
-				</div>
-			</div>
-		</nav>
-	);
+    const { store } = useGlobalReducer();
+    return (
+        <nav className="navbar bg-body-tertiary px-3">
+            <div className="container-fluid">
+                <a className="navbar-brand" href="#">
+                    <img 
+                        src="https://thesimpsonsapi.com/logo.webp" 
+                        alt="logo" 
+                        style={{ width: "150px", height: "auto" }}
+                    />
+                </a>
+                <button className="btn btn-warning" data-bs-toggle="modal" data-bs-target="#favoritesModal">
+                    <i className="fa-solid fa-heart"></i> Favorites ({store.favorites.length})
+                </button>
+            </div>
+            <FavoritesModal />
+        </nav>
+    );
 };

@@ -1,0 +1,30 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap');
+
+
+
+.carrousel-1{
+    margin-top: 50px;
+}
+
+
+.carrousel-2{
+    margin-top: 100px;
+}
+
+h1,h5{
+    color: black;
+    font-family: "Archivo Black", sans-serif;;
+}
+
+.cards-wrapper{
+    
+}
+
+
+.swiper-scrollbar {
+    height: 10px !important;
+}
+
+.swiper-scrollbar-drag {
+    background-color: rgb(0, 0, 0);
+}
